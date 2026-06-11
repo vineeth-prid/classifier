@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Production Manifest Template
+  ============================
+  Copy this file and replace all {{PLACEHOLDER}} values before deployment.
+  This template is identical to manifest.xml except URLs use placeholders
+  so each client can customize them for their internal IIS / CDN host.
+
+  Required replacements:
+    {{INTERNAL_HOST}}   → https://classifier.yourcompany.com
+    {{SUPPORT_URL}}     → https://classifier.yourcompany.com/support
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="TaskPaneApp">
+
+  <!-- Basic Settings -->
+  <Id>4B2C2F2B-6914-4913-A3B6-92BFF8DC1749</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>OilGasClassifier Inc</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="OilGas Document Classifier"/>
+  <Description DefaultValue="Classifies oil &amp; gas documents per company policy"/>
+  <IconUrl DefaultValue="{{INTERNAL_HOST}}/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{INTERNAL_HOST}}/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="{{SUPPORT_URL}}"/>
+
+  <!-- Requirements -->
+  <Requirements>
+    <Sets>
+      <Set Name="WordApi" MinVersion="1.3"/>
+      <Set Name="PowerPointApi" MinVersion="1.3"/>
+      <Set Name="CustomXmlParts" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+
+  <!-- Default Settings -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{INTERNAL_HOST}}/taskpane.html"/>
+  </DefaultSettings>
+
+  <!-- Permissions -->
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <!-- Hosts — must declare supported hosts at the base manifest level -->
+  <Hosts>
+    <Host Name="Document" />
+    <Host Name="Presentation" />
+  </Hosts>
+
+  <!-- Allowed domains -->
+  <AppDomains>
+    <AppDomain>{{INTERNAL_HOST}}</AppDomain>
+  </AppDomains>
+
+  <!-- Version Overrides v1.1 — Word + PowerPoint ribbon integration -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_1">
+
+    <!-- Hosts Configuration -->
+    <Hosts>
+
+      <!-- Word Host -->
+      <Host xsi:type="Document">
+        <Runtimes>
+          <Runtime resid="Commands.Url" lifetime="short" />
+        </Runtimes>
+        <DesktopFormFactor>
+          <!-- Extension Point: Primary Command Surface (Home tab) -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="GroupClassification">
+                <Label resid="GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <!-- Open Classifier — opens the task pane -->
+                <Control xsi:type="Button" id="BtnOpenTaskPane">
+                  <Label resid="BtnOpenTaskPane.Label"/>
+                  <Supertip>
+                    <Title resid="BtnOpenTaskPane.Label"/>
+                    <Description resid="BtnOpenTaskPane.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneClassifier</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <!-- Quick Classify — headless scan + apply -->
+                <Control xsi:type="Button" id="BtnQuickClassify">
+                  <Label resid="BtnQuickClassify.Label"/>
+                  <Supertip>
+                    <Title resid="BtnQuickClassify.Label"/>
+                    <Description resid="BtnQuickClassify.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>quickClassify</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+
+      <!-- PowerPoint Host -->
+      <Host xsi:type="Presentation">
+        <Runtimes>
+          <Runtime resid="Commands.Url" lifetime="short" />
+        </Runtimes>
+        <DesktopFormFactor>
+          <!-- Extension Point: Primary Command Surface (Home tab) -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="GroupClassification">
+                <Label resid="GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <!-- Open Classifier — opens the task pane -->
+                <Control xsi:type="Button" id="BtnOpenTaskPane">
+                  <Label resid="BtnOpenTaskPane.Label"/>
+                  <Supertip>
+                    <Title resid="BtnOpenTaskPane.Label"/>
+                    <Description resid="BtnOpenTaskPane.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneClassifier</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <!-- Quick Classify — headless scan + apply -->
+                <Control xsi:type="Button" id="BtnQuickClassify">
+                  <Label resid="BtnQuickClassify.Label"/>
+                  <Supertip>
+                    <Title resid="BtnQuickClassify.Label"/>
+                    <Description resid="BtnQuickClassify.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>quickClassify</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+
+    </Hosts>
+
+    <!-- Resources -->
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="{{INTERNAL_HOST}}/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="{{INTERNAL_HOST}}/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="{{INTERNAL_HOST}}/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="{{INTERNAL_HOST}}/taskpane.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="{{INTERNAL_HOST}}/commands.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel" DefaultValue="Classification"/>
+        <bt:String id="BtnOpenTaskPane.Label" DefaultValue="Open Classifier"/>
+        <bt:String id="BtnQuickClassify.Label" DefaultValue="Quick Classify"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="BtnOpenTaskPane.Tooltip" DefaultValue="Open the document classification panel to review, scan, and manually apply sensitivity labels"/>
+        <bt:String id="BtnQuickClassify.Tooltip" DefaultValue="Automatically scan the document and apply the suggested sensitivity label without opening the task pane"/>
+      </bt:LongStrings>
+    </Resources>
+
+  </VersionOverrides>
+
+</OfficeApp>

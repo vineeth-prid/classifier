@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OilGas Document Classifier — Group Policy ADML (en-US)
+  ========================================================
+  Language strings for the OilGas Classifier ADMX template.
+  Copy this file to: C:\Windows\PolicyDefinitions\en-US\
+  (or the appropriate language subfolder for your locale).
+-->
+<policyDefinitionResources
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  revision="1.0"
+  schemaVersion="1.0"
+  xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+
+  <displayName>OilGas Document Classifier</displayName>
+  <description>
+    Group Policy settings for the OilGas Document Classifier Office Add-in.
+    Configure trusted catalog URLs and classification policy overrides.
+  </description>
+
+  <resources>
+    <stringTable>
+      <string id="OilGasClassifier">OilGas Document Classifier</string>
+      <string id="OilGasClassifier_Help">
+        Settings for the OilGas Document Classifier add-in for Word and PowerPoint.
+        Use these policies to centrally configure the trusted catalog URL and
+        classification behavior across your organization.
+      </string>
+
+      <string id="TrustedCatalogUrl">Trusted Catalog URL</string>
+      <string id="TrustedCatalogUrl_Help">
+        Specifies the URL of the trusted add-in catalog where the OilGas
+        Document Classifier manifest is published.
+
+        Supported formats:
+        - HTTPS URL: https://sharepoint.contoso.com/sites/appcatalog
+        - UNC path: \\fileserver\OfficeAddins\
+
+        Office (Word and PowerPoint) will query this catalog on startup and
+        display any published add-ins in the ribbon.
+
+        This policy writes to:
+        HKCU\Software\Policies\Microsoft\Office\16.0\WEF\TrustedCatalogs
+      </string>
+
+      <string id="ShowInMenu">Show Add-in in Ribbon Menu</string>
+      <string id="ShowInMenu_Help">
+        Controls whether the OilGas Document Classifier add-in buttons are
+        visible in the Word and PowerPoint ribbon.
+
+        Enabled:  Add-in buttons appear on the Home tab (default).
+        Disabled: Add-in is hidden from the ribbon (still functional if
+                  launched via other means).
+      </string>
+
+      <string id="ClassificationPolicyUrl">Classification Policy Override URL</string>
+      <string id="ClassificationPolicyUrl_Help">
+        (Optional) Specifies a URL to an external classification policy
+        document that overrides the built-in rules.
+
+        When set, the add-in will fetch classification rules from this URL
+        instead of using the bundled rules.json.
+
+        The URL must return a JSON document in the same format as
+        src/core/rules/rules.json.
+
+        Leave blank to use the built-in classification rules.
+      </string>
+    </stringTable>
+
+    <presentationTable>
+      <presentation id="TrustedCatalogUrl">
+        <textBox refId="CatalogUrlText">
+          <label>Catalog URL:</label>
+          <defaultValue>https://sharepoint.contoso.com/sites/appcatalog</defaultValue>
+        </textBox>
+        <decimalTextBox refId="ShowInMenuValue" defaultValue="1">
+          Show in menu (0 = hide, 1 = show)
+        </decimalTextBox>
+      </presentation>
+
+      <presentation id="ClassificationPolicyUrl">
+        <textBox refId="PolicyUrlText">
+          <label>Policy JSON URL:</label>
+          <defaultValue></defaultValue>
+        </textBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+
+</policyDefinitionResources>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OilGas Document Classifier — Group Policy ADMX Template
+  =========================================================
+  This template lets IT administrators centrally configure the OilGas
+  Document Classifier add-in via Group Policy.
+
+  DEPLOYMENT INSTRUCTIONS
+  -----------------------
+  1. Copy this .admx file to:  C:\Windows\PolicyDefinitions\
+  2. Copy the .adml file to:   C:\Windows\PolicyDefinitions\en-US\
+  3. Open Group Policy Management (gpmc.msc)
+  4. Edit the target GPO
+  5. Navigate to:  Computer Configuration (or User Configuration)
+                   → Administrative Templates
+                   → OilGas Classifier
+  6. Configure the desired policies
+
+  REQUIREMENTS
+  ------------
+  - Windows Server 2012 R2+ or Windows 10+ for ADMX support
+  - The client machines must be domain-joined
+  - Office 2016+ or Microsoft 365 Apps
+
+  For detailed deployment instructions, see DEPLOYMENT_RUNBOOK.md.
+-->
+<policyDefinitions
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  revision="1.0"
+  schemaVersion="1.0"
+  xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+
+  <policyNamespaces>
+    <target prefix="oilgasclassifier" namespace="OilGasClassifier.Policies" />
+  </policyNamespaces>
+
+  <resources minRequiredRevision="1.0" />
+
+  <categories>
+    <category name="OilGasClassifier" displayName="$(string.OilGasClassifier)" explainText="$(string.OilGasClassifier_Help)">
+      <parentCategory ref="COMPUTER" />
+    </category>
+  </categories>
+
+  <policies>
+    <!-- Policy: Trusted Catalog URL -->
+    <policy
+      name="TrustedCatalogUrl"
+      class="User"
+      displayName="$(string.TrustedCatalogUrl)"
+      explainText="$(string.TrustedCatalogUrl_Help)"
+      key="Software\Policies\Microsoft\Office\16.0\WEF\TrustedCatalogs"
+      presentation="$(presentation.TrustedCatalogUrl)">
+      <parentCategory ref="OilGasClassifier" />
+      <supportedOn ref="windows:SUPPORTED_Windows7" />
+      <elements>
+        <text id="CatalogUrlText" valueName="CatalogUrl" required="true" />
+        <decimal id="ShowInMenuValue" valueName="ShowInMenu" minValue="0" maxValue="1" />
+      </elements>
+    </policy>
+
+    <!-- Policy: Show in Menu -->
+    <policy
+      name="ShowInMenu"
+      class="User"
+      displayName="$(string.ShowInMenu)"
+      explainText="$(string.ShowInMenu_Help)"
+      key="Software\Policies\Microsoft\Office\16.0\WEF\TrustedCatalogs"
+      valueName="ShowInMenu">
+      <parentCategory ref="OilGasClassifier" />
+      <supportedOn ref="windows:SUPPORTED_Windows7" />
+      <enabledValue>
+        <decimal value="1" />
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0" />
+      </disabledValue>
+    </policy>
+
+    <!-- Policy: Classification Policy Override URL -->
+    <policy
+      name="ClassificationPolicyUrl"
+      class="User"
+      displayName="$(string.ClassificationPolicyUrl)"
+      explainText="$(string.ClassificationPolicyUrl_Help)"
+      key="Software\Policies\Microsoft\Office\16.0\WEF\TrustedCatalogs"
+      presentation="$(presentation.ClassificationPolicyUrl)">
+      <parentCategory ref="OilGasClassifier" />
+      <supportedOn ref="windows:SUPPORTED_Windows7" />
+      <elements>
+        <text id="PolicyUrlText" valueName="ClassificationPolicyUrl" required="false" />
+      </elements>
+    </policy>
+  </policies>
+
+</policyDefinitions>

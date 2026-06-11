@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json#",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "4B2C2F2B-6914-4913-A3B6-92BFF8DC1749",
+  "developer": {
+    "name": "OilGasClassifier Inc",
+    "websiteUrl": "https://vineeth-prid.github.io/classifier/",
+    "privacyUrl": "https://vineeth-prid.github.io/classifier/privacy.html",
+    "termsOfUseUrl": "https://vineeth-prid.github.io/classifier/terms.html"
+  },
+  "name": {
+    "short": "OilGas Classifier",
+    "full": "OilGas Document Classifier"
+  },
+  "description": {
+    "short": "Classifies oil & gas documents per company policy",
+    "full": "Rule-based document classifier for oil & gas — applies Public, Internal, Confidential, Restricted labels to Word and PowerPoint documents using AFE, reserves, JV, and HSE detection rules."
+  },
+  "icons": {
+    "outline": "assets/icon-32-outline.png",
+    "color": "assets/icon-128.png"
+  },
+  "accentColor": "#C00000",
+  "validDomains": [
+    "vineeth-prid.github.io"
+  ],
+  "showLoadingIndicator": false,
+  "isFullScreen": false,
+  "defaultBlockUntilAdminAction": false,
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "Document.ReadWrite.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": [
+          "document",
+          "presentation"
+        ],
+        "capabilities": [
+          {
+            "name": "WordApi",
+            "minVersion": "1.1"
+          },
+          {
+            "name": "PowerPointApi",
+            "minVersion": "1.1"
+          }
+        ]
+      },
+      "runtimes": [
+        {
+          "id": "TaskPaneRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://vineeth-prid.github.io/classifier/taskpane.html"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "ShowTaskpane",
+              "type": "openPage",
+              "view": "dashboard"
+            }
+          ]
+        },
+        {
+          "id": "CommandsRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://vineeth-prid.github.io/classifier/commands.html",
+            "script": "https://vineeth-prid.github.io/classifier/commands.js"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "QuickClassify",
+              "type": "executeFunction",
+              "displayName": "Quick Classify"
+            }
+          ]
+        }
+      ],
+      "ribbons": [
+        {
+          "contexts": [
+            "default"
+          ],
+          "tabs": [
+            {
+              "builtInTabId": "TabHome",
+              "groups": [
+                {
+                  "id": "ClassificationGroup",
+                  "label": "Classification",
+                  "controls": [
+                    {
+                      "id": "OpenClassifierBtn",
+                      "type": "button",
+                      "label": "Open Classifier",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-16.png"
+                        },
+                        {
+                          "size": 32,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-32.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-80.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Open Classifier",
+                        "description": "Classify this document or presentation"
+                      },
+                      "actionId": "ShowTaskpane"
+                    },
+                    {
+                      "id": "QuickClassifyBtn",
+                      "type": "button",
+                      "label": "Quick Classify",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-16.png"
+                        },
+                        {
+                          "size": 32,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-32.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://vineeth-prid.github.io/classifier/assets/icon-80.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Quick Classify",
+                        "description": "Auto-classify without opening the task pane"
+                      },
+                      "actionId": "QuickClassify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
